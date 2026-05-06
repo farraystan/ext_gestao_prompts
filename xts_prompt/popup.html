@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptVault</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-brand">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">PromptVault</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btn-favorites" title="Apenas favoritos (Alt+F)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l1.854 3.756 4.146.603-3 2.924.708 4.127L8 10.627l-3.708 1.95L5 8.45 2 5.525l4.146-.603z"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-options" title="Gerenciar prompts (Alt+O)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M11.54 4.46l1.41-1.41M3.05 12.95l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Search bar -->
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4"/><path d="M10.5 10.5l3 3"/></svg>
+    <input class="search-input" id="search-input" type="search" placeholder="Buscar prompt… (Ctrl+K)" autocomplete="off" spellcheck="false" />
+    <kbd class="search-shortcut" id="search-hint">⌃K</kbd>
+  </div>
+
+  <!-- Category filter -->
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-chip active" data-cat="">Todos</button>
+  </div>
+
+  <!-- Prompt list -->
+  <main class="prompt-list" id="prompt-list" tabindex="0">
+    <div class="empty-state" id="empty-state" hidden>
+      <span class="empty-icon">◈</span>
+      <p>Nenhum prompt encontrado.</p>
+      <button class="btn-link" id="btn-empty-add">Criar o primeiro</button>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
